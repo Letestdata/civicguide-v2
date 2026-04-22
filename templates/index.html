@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicGuide — Election Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% if ga_id %}
+    <!-- Google Service 6: Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', '{{ ga_id }}');
+        function trackQuestion(question) {
+            gtag('event', 'ask_question', {
+                'event_category': 'chat',
+                'event_label': question.substring(0, 100)
+            });
+        }
+    </script>
+    {% endif %}
+</head>
+<body>
+
+<!-- ░░ HEADER ░░ -->
+<header class="site-header">
+    <div class="header-inner">
+        <div class="logo-group">
+            <span class="logo-seal">🏛️</span>
+            <div>
+                <h1 class="logo-title">CivicGuide</h1>
+                <p class="logo-sub">Election Process Assistant</p>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <button class="nav-btn active" data-panel="chat">💬 Ask</button>
+            <button class="nav-btn" data-panel="timeline">📅 Timeline</button>
+            <button class="nav-btn" data-panel="guide">📖 Guides</button>
+        
+        <select id="langSelect" class="lang-select" title="Select language" aria-label="Select language">
+            <option value="en">🌐 EN</option>
+            <option value="es">ES</option>
+            <option value="fr">FR</option>
+            <option value="hi">HI</option>
+            <option value="zh">ZH</option>
+            <option value="ar">AR</option>
+        </select>
+        </nav>
+    </div>
+</header>
+
+<!-- ░░ HERO ░░ -->
+<div class="hero" id="hero">
+    <div class="hero-content">
+        <p class="hero-eyebrow">Powered by Google Gemini AI</p>
+        <h2 class="hero-title">Understand Every Step<br>of the Democratic Process</h2>
+        <p class="hero-desc">Interactive, non-partisan guidance on voter registration, elections, ballot counting, and more.</p>
+        <div class="hero-stats">
+            <div class="stat"><span class="stat-n">7</span><span class="stat-l">Election Phases</span></div>
+            <div class="stat"><span class="stat-n">8</span><span class="stat-l">Quick Topics</span></div>
+            <div class="stat"><span class="stat-n">∞</span><span class="stat-l">Questions Answered</span></div>
+        </div>
+    </div>
+    <div class="hero-scroll" onclick="document.getElementById('app').scrollIntoView({behavior:'smooth'})">
+        <span>Explore ↓</span>
+    </div>
+</div>
+
+<!-- ░░ APP ░░ -->
+<main class="app-container" id="app">
+
+    <!-- ── PANEL: CHAT ── -->
+    <section class="panel active" id="panel-chat">
+        <div class="panel-header">
+            <h2>Ask CivicGuide</h2>
+            <p>Ask any question about elections, voting, or the democratic process</p>
+        </div>
+
+        <!-- Quick Topics -->
+        <div class="quick-topics" id="quickTopics">
+            <p class="quick-label">Quick topics →</p>
+            <div class="topics-scroll" id="topicsScroll">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Chat Window -->
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message assistant-msg">
+                    <div class="msg-avatar">🏛️</div>
+                    <div class="msg-bubble">
+                        <p>Hello! I'm <strong>CivicGuide</strong>, your non-partisan election assistant. I can explain:</p>
+                        <ul>
+                            <li>📝 How to register to vote</li>
+                            <li>🗳️ How elections work step-by-step</li>
+                            <li>🔢 How votes are counted and certified</li>
+                            <li>📣 How candidates run for office</li>
+                        </ul>
+                        <p>What would you like to understand about the election process?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input -->
+            <div class="chat-input-area">
+                <textarea 
+                    id="userInput" 
+                    placeholder="Ask about elections, voting, candidates, ballot counting…"
+                    rows="1"
+                    maxlength="500"
+                ></textarea>
+                <button id="sendBtn" onclick="sendMessage()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+            <p class="chat-disclaimer">CivicGuide is non-partisan and provides factual information only. Always verify with your local election authority.</p>
+        </div>
+    </section>
+
+    <!-- ── PANEL: TIMELINE ── -->
+    <section class="panel" id="panel-timeline">
+        <div class="panel-header">
+            <h2>Election Timeline</h2>
+            <p>The complete journey from registration to inauguration</p>
+        </div>
+
+        <div class="timeline" id="timeline">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- ── PANEL: GUIDE ── -->
+    <section class="panel" id="panel-guide">
+        <div class="panel-header">
+            <h2>Step-by-Step Guides</h2>
+            <p>Detailed walkthroughs for every stage of the election process</p>
+        </div>
+
+        <div class="guides-grid" id="guidesGrid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+</main>
+
+<!-- ░░ FOOTER ░░ -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <p>🏛️ <strong>CivicGuide</strong> — Election Process Assistant</p>
+        <p>Built with <strong>Google Gemini AI</strong> · Deployable on <strong>Google Cloud Run</strong></p>
+        <p class="footer-disclaimer">This tool is non-partisan and for educational purposes only. Verify election information with your local election authority.</p>
+    </div>
+</footer>
+
+<!-- ░░ LOADING OVERLAY ░░ -->
+<div class="typing-indicator" id="typingIndicator" style="display:none">
+    <div class="msg-avatar">🏛️</div>
+    <div class="typing-dots"><span></span><span></span><span></span></div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
